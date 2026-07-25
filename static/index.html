@@ -12,87 +12,96 @@ tailwind.config = {
   theme: {
     extend: {
       colors: {
-        primary: '#F15A24',
-        accent: '#FF8A3D',
-        snack: '#F15A24',
-        ink: '#201A17',
-        cream: '#FFF8F2',
+        primary: '#FE2C55',
+        accent: '#25F4EE',
+        snack: '#FE2C55',
+        ink: '#161823',
+        cream: '#FFFFFF',
       }
     }
   }
 }
 </script>
 <style>
-  * { scrollbar-color: #D9D5D0 transparent; scrollbar-width: thin; }
-  .star { color: #F15A24; }
-  body { color: #201A17; background: #F4F5F7; }
+  * { scrollbar-color: #D9DADF transparent; scrollbar-width: thin; }
+  .star { color: #FE2C55; }
+  body { color: #161823; background: #FFFFFF; }
   .stage-dot { position: relative; transition: all .25s ease; }
   .stage-dot::after { content: ''; position: absolute; inset: 6px; border-radius: 999px; background: #ECE8E4; }
-  .stage-dot.active { background: rgba(241,90,36,.14); box-shadow: 0 0 0 5px rgba(241,90,36,.08); }
-  .stage-dot.active::after { background: #F15A24; }
-  .stage-dot.done { background: rgba(241,90,36,.12); }
-  .stage-dot.done::after { background: #F15A24; }
-  .stage-item.active .stage-label { color: #201A17; font-weight: 700; }
-  .stage-item.done .stage-label { color: #F15A24; }
+  .stage-dot.active { background: rgba(254,44,85,.14); box-shadow: 0 0 0 5px rgba(254,44,85,.08); }
+  .stage-dot.active::after { background: #FE2C55; }
+  .stage-dot.done { background: rgba(254,44,85,.12); }
+  .stage-dot.done::after { background: #FE2C55; }
+  .stage-item.active .stage-label { color: #161823; font-weight: 700; }
+  .stage-item.done .stage-label { color: #FE2C55; }
   .page { display: none; }
   .page.active { display: block; }
   .modal-overlay { background: rgba(0,0,0,0.5); }
   .tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 9999px; font-size: 13px; }
-  .audience-tag { background: rgba(241,90,36,.1); color: #201A17; border: 1px solid rgba(241,90,36,.22); font-weight: 600; }
+  .audience-tag { background: rgba(254,44,85,.08); color: #161823; border: 1px solid rgba(254,44,85,.2); font-weight: 600; }
   #stage-list { transition: box-shadow .25s ease; }
-  #stage-list.progress-focus { border-radius: 16px; box-shadow: 0 0 0 3px rgba(241,90,36,.22); }
+  #stage-list.progress-focus { border-radius: 16px; box-shadow: 0 0 0 3px rgba(254,44,85,.2); }
   .fade-in { animation: fadeIn 0.3s ease; }
-  .glass-panel { background: #FFFFFF; border: 1px solid #E7E3DF; box-shadow: 0 18px 55px rgba(60,38,25,.07); }
+  .glass-panel { background: #FFFFFF; border: 1px solid #E8E9ED; box-shadow: 0 18px 55px rgba(22,24,35,.06); }
   #generate-form-card { overflow: visible; position: relative; z-index: 10; }
   #generate-form-card select { position: relative; z-index: 30; min-width: 0; text-overflow: ellipsis; }
-  .field { border: 1px solid #E7E3DF; background: #FAFAFB; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+  .field { border: 1px solid #E8E9ED; background: #FAFAFB; transition: border-color .2s, box-shadow .2s, background-color .2s; }
   .field:hover { background: #FFFFFF; }
-  .field:focus, .field:focus-within { border-color: #F15A24; box-shadow: 0 0 0 4px rgba(241,90,36,.09); background: #FFFFFF; outline: none; }
+  .field:focus, .field:focus-within { border-color: #FE2C55; box-shadow: 0 0 0 4px rgba(254,44,85,.08); background: #FFFFFF; outline: none; }
   .creative-layout { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); gap: 18px; align-items: start; }
-  #creative-workspace { position: relative; min-height: 790px; background: #FFFFFF; color: #201A17; border: 1px solid #E7E3DF; box-shadow: 0 18px 55px rgba(60,38,25,.05); transition: background-color .25s ease, box-shadow .25s ease; }
+  #creative-workspace { position: relative; min-height: 886px; background: #FFFFFF; color: #161823; border: 1px solid #E8E9ED; box-shadow: 0 18px 55px rgba(22,24,35,.05); transition: background-color .25s ease, box-shadow .25s ease; }
   #creative-workspace.workspace-idle { background: #FFFFFF; }
   #creative-workspace .workspace-content { min-height: 790px; }
-  #creative-workspace .workspace-header { border-color: rgba(32,26,23,.08); background: rgba(255,255,255,.86); backdrop-filter: blur(16px); }
+  #creative-workspace .workspace-header { border-color: rgba(22,24,35,.08); background: rgba(255,255,255,.9); backdrop-filter: blur(16px); }
   #creative-workspace .workspace-body { max-width: 900px; margin: 0 auto; }
-  #creative-workspace [class*="text-white/"] { color: rgba(32,26,23,.55) !important; }
+  #creative-workspace [class*="text-white/"] { color: rgba(22,24,35,.55) !important; }
   #creative-workspace [class*="bg-white/"] { background-color: rgba(255,255,255,.58) !important; }
-  #creative-workspace [class*="border-white/"] { border-color: rgba(32,26,23,.08) !important; }
-  #creative-workspace .stage-item.active { background: rgba(255,255,255,.95) !important; box-shadow: 0 8px 24px rgba(60,38,25,.07); }
-  .delivery-video { width: min(100%, 300px); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 20px; background: #201A17; box-shadow: 0 22px 50px rgba(32,26,23,.18); }
-  .commerce-kicker { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px; color: #C84318; background: #FFF0E7; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
-  .commerce-kicker::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: #F15A24; box-shadow: 0 0 0 4px rgba(241,90,36,.1); }
-  .brief-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .brief-chip { padding: 10px 11px; border: 1px solid #ECE8E4; border-radius: 12px; background: #FAFAFB; }
-  .brief-chip span { display: block; color: #A39A93; font-size: 10px; margin-bottom: 3px; }
-  .brief-chip strong { display: block; color: #403934; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .style-gallery { min-height: 790px; padding: 26px 28px 30px; background: linear-gradient(180deg, #FFFDFB 0%, #FFFFFF 42%); }
-  .style-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 14px; }
-  .style-card { position: relative; min-width: 0; border: 1px solid transparent; border-radius: 19px; padding: 6px 6px 13px; background: transparent; text-align: left; cursor: pointer; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background-color .22s ease; }
-  .style-card:hover { transform: translateY(-3px); background: #FFFFFF; border-color: #EFE5DE; box-shadow: 0 14px 30px rgba(76,42,24,.1); }
-  .style-card.active { background: #FFFFFF; border-color: rgba(241,90,36,.55); box-shadow: 0 0 0 3px rgba(241,90,36,.1), 0 16px 34px rgba(76,42,24,.11); }
-  .style-card-media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px; background: #F2E9E2; }
+  #creative-workspace [class*="border-white/"] { border-color: rgba(22,24,35,.08) !important; }
+  #creative-workspace .stage-item.active { background: rgba(255,255,255,.96) !important; box-shadow: 0 8px 24px rgba(22,24,35,.07); }
+  .delivery-video { width: min(100%, 300px); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 20px; background: #161823; box-shadow: 0 22px 50px rgba(22,24,35,.18); }
+  .commerce-kicker { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px; color: #D51F46; background: #FFF0F3; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+  .commerce-kicker::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: #FE2C55; box-shadow: -2px 1px 0 #25F4EE, 0 0 0 4px rgba(254,44,85,.08); }
+  .douyin-note { color: #161823; text-shadow: -1.5px 0 #25F4EE, 1.5px 0 #FE2C55; }
+  .douyin-note-light { color: #FFFFFF; }
+  .platform-badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid #E8E9ED; border-radius: 999px; color: #4B4D57; background: #FFFFFF; font-size: 11px; font-weight: 800; box-shadow: -2px 2px 0 rgba(37,244,238,.35), 2px -2px 0 rgba(254,44,85,.12); }
+  .micro-badge { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px solid #E8E9ED; border-radius: 999px; color: #4B4D57; background: #FFFFFF; font-size: 11px; font-weight: 800; }
+  .micro-badge.is-douyin { color: #D51F46; border-color: rgba(254,44,85,.18); background: #FFF5F7; }
+  .style-gallery { min-height: 886px; padding: 26px 28px 28px; background: #FFFFFF; }
+  .style-grid { display: grid; grid-template-columns: repeat(4, minmax(118px, 142px)); justify-content: center; gap: 24px 20px; }
+  .style-card { position: relative; width: 100%; min-width: 0; border: 0; border-radius: 30px 30px 16px 16px; padding: 4px 4px 11px; background: transparent; text-align: left; cursor: pointer; transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease; }
+  .style-card:hover { transform: translateY(-3px); background: #F8F8FA; box-shadow: 0 14px 30px rgba(22,24,35,.08); }
+  .style-card.active { background: #FFFFFF; box-shadow: 0 12px 26px rgba(22,24,35,.08); }
+  .style-card-media { position: relative; display: block; aspect-ratio: 1206 / 2622; overflow: hidden; border: 1px solid #E5E6EA; border-radius: 27px; background: #F2F3F5; box-shadow: inset 0 0 0 1px rgba(255,255,255,.75), 0 8px 22px rgba(22,24,35,.09); transition: box-shadow .22s ease, border-color .22s ease; }
+  .style-card.active .style-card-media { border-color: #FE2C55; box-shadow: 0 0 0 3px #FE2C55, -4px 4px 0 rgba(37,244,238,.72), 0 12px 28px rgba(22,24,35,.14); }
   .style-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+  .style-card:nth-child(1) .style-card-media img { object-position: 53% center; }
+  .style-card:nth-child(2) .style-card-media img { object-position: 50% center; }
+  .style-card:nth-child(3) .style-card-media img { object-position: 43% center; }
+  .style-card:nth-child(4) .style-card-media img { object-position: 55% center; }
+  .style-card:nth-child(5) .style-card-media img { object-position: 48% center; }
+  .style-card:nth-child(6) .style-card-media img { object-position: 50% center; }
+  .style-card:nth-child(7) .style-card-media img { object-position: 50% center; }
+  .style-card:nth-child(8) .style-card-media img { object-position: 49% center; }
   .style-card:hover .style-card-media img { transform: scale(1.035); }
-  .style-play { position: absolute; left: 10px; bottom: 10px; width: 29px; height: 29px; display: grid; place-items: center; border-radius: 999px; color: #201A17; background: rgba(255,255,255,.9); box-shadow: 0 5px 14px rgba(32,26,23,.18); font-size: 10px; backdrop-filter: blur(10px); }
-  .style-check { position: absolute; top: 10px; right: 10px; width: 27px; height: 27px; display: none; place-items: center; border-radius: 999px; color: white; background: #F15A24; box-shadow: 0 7px 16px rgba(241,90,36,.35); font-size: 11px; }
+  .style-check { position: absolute; top: 10px; right: 10px; width: 27px; height: 27px; display: none; place-items: center; border-radius: 999px; color: white; background: #FE2C55; box-shadow: -2px 2px 0 #25F4EE, 0 7px 16px rgba(254,44,85,.28); font-size: 11px; }
   .style-card.active .style-check { display: grid; }
-  .style-card-title { display: block; margin: 11px 4px 0; color: #201A17; font-size: 14px; font-weight: 800; text-align: center; }
-  .style-card-desc { display: block; margin: 4px 2px 0; color: #9B918A; font-size: 11px; line-height: 1.5; text-align: center; }
-  .selected-style-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding: 14px 16px; border: 1px solid #F1E4DC; border-radius: 16px; background: #FFF8F3; }
-  .selected-style-bar strong { color: #C84318; }
+  .style-card-title { display: block; margin: 11px 4px 0; color: #161823; font-size: 14px; font-weight: 800; text-align: center; }
+  .selected-style-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding: 14px 16px; border: 1px solid #E8E9ED; border-radius: 16px; background: #FAFAFB; }
+  .selected-style-bar strong { color: #D51F46; }
+  .douyin-button { position: relative; background: #161823; box-shadow: -3px 3px 0 rgba(37,244,238,.7), 3px -3px 0 rgba(254,44,85,.28), 0 12px 24px rgba(22,24,35,.13); }
+  .douyin-button:hover { background: #FE2C55; transform: translateY(-1px); box-shadow: -3px 3px 0 rgba(37,244,238,.8), 0 14px 28px rgba(254,44,85,.2); }
   details > summary { list-style: none; }
   details > summary::-webkit-details-marker { display: none; }
-  :fullscreen body, :fullscreen #page-generate { background: #F4F5F7; }
+  :fullscreen body, :fullscreen #page-generate { background: #FFFFFF; }
   :fullscreen #page-generate { overflow-y: auto; height: 100vh; max-width: none; padding-left: 32px; padding-right: 32px; }
   @media (max-width: 1180px) {
     .creative-layout { grid-template-columns: 1fr; }
     #creative-workspace, #creative-workspace .workspace-content, .style-gallery { min-height: 640px; }
-    .style-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .style-grid { grid-template-columns: repeat(4, minmax(118px, 142px)); }
   }
   @media (max-width: 760px) {
-    .style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .style-grid { grid-template-columns: repeat(2, minmax(112px, 142px)); gap: 22px 16px; }
     .style-gallery { padding: 22px 16px 24px; }
-    .brief-strip { grid-template-columns: 1fr; }
   }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 </style>
@@ -103,8 +112,8 @@ tailwind.config = {
 <nav class="bg-white/95 text-ink sticky top-0 z-50 border-b border-black/[.07] backdrop-blur-xl">
   <div class="max-w-[1440px] mx-auto px-5 lg:px-8 flex items-center justify-between h-16">
     <div class="flex items-center gap-3">
-      <span class="w-9 h-9 bg-gradient-to-br from-[#FF8A3D] to-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20"><i class="fa fa-play"></i></span>
-      <div><span class="font-black tracking-tight">Snack Studio</span><span class="hidden sm:inline text-gray-400 text-xs ml-2">AI AD CREATOR</span><span class="ml-2 rounded-full border border-primary/15 bg-primary/[.07] px-2 py-0.5 text-[10px] font-bold text-primary">1.2</span></div>
+      <span class="w-9 h-9 bg-ink rounded-xl flex items-center justify-center text-white shadow-lg shadow-black/15"><i class="fa fa-music douyin-note douyin-note-light"></i></span>
+      <div><span class="font-black tracking-tight">Snack Studio</span><span class="hidden sm:inline text-gray-400 text-xs ml-2">AI AD CREATOR</span><span class="ml-2 rounded-full border border-primary/15 bg-primary/[.07] px-2 py-0.5 text-[10px] font-bold text-primary">1.3</span></div>
     </div>
     <div class="flex gap-1">
       <a href="#generate" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-gray-500 hover:bg-primary/[.07] hover:text-primary transition" data-page="generate">
@@ -128,7 +137,10 @@ tailwind.config = {
   <div class="mb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
     <div>
       <div class="commerce-kicker mb-2">DOUYIN COMMERCE CREATIVE</div>
-      <h1 class="text-2xl lg:text-3xl font-black tracking-tight">零食爆款视频创作台</h1>
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="text-2xl lg:text-3xl font-black tracking-tight">零食爆款视频创作台</h1>
+        <span class="platform-badge"><i class="fa fa-music douyin-note"></i>抖音投放 · 9:16 · 10s</span>
+      </div>
       <p class="text-sm text-gray-500 mt-1.5">上传商品，选择卖法，生成可投放的 10 秒竖屏广告素材。</p>
     </div>
     <div class="flex flex-wrap items-center gap-2">
@@ -149,7 +161,7 @@ tailwind.config = {
           <label class="block text-sm font-semibold mb-1.5">商品主图 <span class="text-primary">*</span> <span class="text-xs text-gray-400 font-normal">将作为视频首帧</span></label>
           <label class="field flex items-center gap-3 rounded-xl p-3 cursor-pointer hover:border-primary" id="main-image-zone">
             <input type="file" accept="image/*" class="hidden" id="main-image-input" onchange="handleFilePick(this, 'main-image-preview', 'main-image-url')">
-            <span class="w-16 h-16 rounded-xl bg-[#FFF0E7] flex items-center justify-center overflow-hidden shrink-0"><img id="main-image-preview" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="已上传的商品主图预览" class="hidden w-full h-full object-cover"><i class="fa fa-cloud-upload text-xl text-primary" id="main-image-icon"></i></span>
+            <span class="w-16 h-16 rounded-xl bg-[#FFF0F3] flex items-center justify-center overflow-hidden shrink-0"><img id="main-image-preview" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="已上传的商品主图预览" class="hidden w-full h-full object-cover"><i class="fa fa-cloud-upload text-xl text-primary" id="main-image-icon"></i></span>
             <span><span class="block text-sm font-bold" id="main-image-text">上传商品图</span><span class="block text-xs text-gray-400 mt-1">PNG / JPG，建议包装清晰、背景干净</span></span>
           </label>
           <input type="hidden" id="main-image-url" name="product_main_image">
@@ -170,14 +182,6 @@ tailwind.config = {
           <label class="block text-sm font-semibold mb-1.5">核心卖点</label>
           <div class="tag-input field rounded-xl px-3 py-2 flex flex-wrap gap-1 min-h-[46px] cursor-text" data-field="selling_points"><input type="text" class="tag-inner-input border-0 bg-transparent outline-none text-sm flex-1 min-w-[120px] py-1" placeholder="输入后回车，如：非油炸"></div>
         </div>
-        <div>
-          <label class="block text-sm font-semibold mb-1.5">投放规格</label>
-          <div class="brief-strip">
-            <div class="brief-chip"><span>市场</span><strong>中国大陆</strong></div>
-            <div class="brief-chip"><span>平台</span><strong>抖音 · 9:16</strong></div>
-            <div class="brief-chip"><span>时长</span><strong>10 秒</strong></div>
-          </div>
-        </div>
         <div class="rounded-xl border border-primary/15 bg-primary/[.055] px-3.5 py-3 flex items-center justify-between gap-3">
           <div><p class="text-[10px] uppercase tracking-wider text-gray-400 mb-0.5">已选广告风格</p><p id="selected-style-label" class="text-sm font-bold text-primary">UGC 种草</p></div>
           <span class="text-[11px] text-gray-400 text-right">在右侧切换<br>不同卖法</span>
@@ -197,7 +201,7 @@ tailwind.config = {
             <div><label class="block text-sm font-medium mb-1.5">更多商品图片</label><div class="flex flex-wrap gap-2" id="extra-images-container"><label class="flex flex-col items-center justify-center border border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-primary transition w-16 h-16" id="add-image-btn"><input type="file" accept="image/*" class="hidden" id="extra-image-input" onchange="handleExtraImage(this)"><i class="fa fa-plus text-gray-400"></i><span class="text-[10px] text-gray-400">添加</span></label></div></div>
           </div>
         </details>
-        <button type="submit" id="submit-btn" class="w-full py-3.5 bg-ink text-white rounded-xl font-black hover:bg-primary transition flex items-center justify-center gap-2 shadow-lg shadow-black/10"><i class="fa fa-play-circle"></i>生成 10 秒爆款视频</button>
+        <button type="submit" id="submit-btn" class="douyin-button w-full py-3.5 text-white rounded-xl font-black transition flex items-center justify-center gap-2"><i class="fa fa-play-circle"></i>生成 10 秒爆款视频</button>
         <button type="button" id="recover-video-btn" onclick="recoverLatestVideo()" class="hidden w-full py-3 rounded-xl border border-primary/25 bg-primary/10 text-primary text-sm font-semibold hover:bg-primary/15 transition items-center justify-center gap-2">
           <i class="fa fa-refresh"></i>复用上次 Wan 片段重新合成
         </button>
@@ -215,7 +219,7 @@ tailwind.config = {
               <label class="block text-xs font-semibold mb-1.5">第 2 段 task_id</label>
               <input type="text" id="manual-task-id-2" class="field w-full rounded-xl px-3 py-2.5 text-xs font-mono" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" spellcheck="false">
             </div>
-            <button type="button" id="manual-recover-btn" onclick="recoverManualVideo()" class="w-full py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-[#D94B1B] transition flex items-center justify-center gap-2">
+            <button type="button" id="manual-recover-btn" onclick="recoverManualVideo()" class="w-full py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-[#E5274D] transition flex items-center justify-center gap-2">
               <i class="fa fa-link"></i>只读取并合成旧片段
             </button>
             <p class="text-[11px] leading-5 text-gray-400">只查询这两个已有任务并下载成片，不调用 Qwen，也不会新建 Wan2.2 任务。</p>
@@ -229,87 +233,72 @@ tailwind.config = {
       <div id="workspace-idle-content" class="style-gallery">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
           <div>
-            <p class="text-[11px] font-black tracking-[.14em] text-primary mb-1.5">STEP 2 / 2 · CREATIVE STYLE</p>
-            <h2 class="text-xl lg:text-2xl font-black">选择这条广告怎么卖</h2>
-            <p class="text-sm text-gray-400 mt-1.5">不同风格对应不同开场钩子、画面节奏和转化方式。</p>
+            <p class="text-[11px] font-black tracking-[.14em] text-primary mb-1.5">STEP 2 / 2 · DOUYIN CREATIVE STYLE</p>
+            <h2 class="text-xl lg:text-2xl font-black">选择广告创意风格</h2>
+            <p class="text-sm text-gray-400 mt-1.5">为你的商品匹配不同的抖音卖货表达。</p>
           </div>
-          <div class="inline-flex items-center gap-2 rounded-full bg-[#FFF0E7] px-3 py-1.5 text-[11px] font-bold text-[#C84318]">
-            <i class="fa fa-fire"></i>8 种电商广告模板
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="micro-badge is-douyin"><i class="fa fa-music douyin-note"></i>抖音电商</span>
+            <span class="micro-badge"><i class="fa fa-fire text-primary"></i>8 种热门素材结构</span>
           </div>
         </div>
 
         <div class="style-grid" id="style-grid">
           <button type="button" class="style-card active" data-style="UGC 种草" onclick="selectCreativeStyle('UGC 种草', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-0.webp" alt="UGC 种草风格示例">
-              <span class="style-play"><i class="fa fa-play"></i></span>
+              <img src="/static/assets/ad-style-0.webp" alt="UGC 种草风格示例" loading="eager" decoding="async">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">UGC 种草</span>
-            <span class="style-card-desc">用户视角真实分享体验</span>
           </button>
           <button type="button" class="style-card" data-style="带货短剧" onclick="selectCreativeStyle('带货短剧', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-1.webp" alt="带货短剧风格示例">
-              <span class="style-play"><i class="fa fa-play"></i></span>
+              <img src="/static/assets/ad-style-1.webp" alt="带货短剧风格示例" loading="eager" decoding="async">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">带货短剧</span>
-            <span class="style-card-desc">情节冲突自然植入商品</span>
           </button>
           <button type="button" class="style-card" data-style="产品口播" onclick="selectCreativeStyle('产品口播', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-2.webp" alt="产品口播风格示例">
-              <span class="style-play"><i class="fa fa-play"></i></span>
+              <img src="/static/assets/ad-style-2.webp" alt="产品口播风格示例" loading="eager" decoding="async">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">产品口播</span>
-            <span class="style-card-desc">面对镜头集中讲解卖点</span>
           </button>
           <button type="button" class="style-card" data-style="产品演示" onclick="selectCreativeStyle('产品演示', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-3.webp" alt="产品演示风格示例">
-              <span class="style-play"><i class="fa fa-play"></i></span>
+              <img src="/static/assets/ad-style-3.webp" alt="产品演示风格示例" loading="eager" decoding="async">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">产品演示</span>
-            <span class="style-card-desc">多角度展示质地与吃法</span>
           </button>
           <button type="button" class="style-card" data-style="开箱种草" onclick="selectCreativeStyle('开箱种草', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-4.webp" alt="开箱种草风格示例" loading="lazy">
-              <span class="style-play"><i class="fa fa-play"></i></span>
+              <img src="/static/assets/ad-style-4.webp" alt="开箱种草风格示例" loading="eager" decoding="async">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">开箱种草</span>
-            <span class="style-card-desc">第一视角制造拆箱惊喜</span>
           </button>
           <button type="button" class="style-card" data-style="痛点解决" onclick="selectCreativeStyle('痛点解决', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-5.webp" alt="痛点解决风格示例" loading="lazy">
-              <span class="style-play"><i class="fa fa-play"></i></span>
+              <img src="/static/assets/ad-style-5.webp" alt="痛点解决风格示例" loading="eager" decoding="async">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">痛点解决</span>
-            <span class="style-card-desc">消费痛点切入商品解法</span>
           </button>
           <button type="button" class="style-card" data-style="反应展示" onclick="selectCreativeStyle('反应展示', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-6.webp" alt="反应展示风格示例" loading="lazy">
-              <span class="style-play"><i class="fa fa-play"></i></span>
+              <img src="/static/assets/ad-style-6.webp" alt="反应展示风格示例" loading="eager" decoding="async">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">反应展示</span>
-            <span class="style-card-desc">用真实试吃反应强化记忆</span>
           </button>
           <button type="button" class="style-card" data-style="TVC 广告" onclick="selectCreativeStyle('TVC 广告', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-7.webp" alt="TVC 广告风格示例" loading="lazy">
-              <span class="style-play"><i class="fa fa-play"></i></span>
+              <img src="/static/assets/ad-style-7.webp" alt="TVC 广告风格示例" loading="eager" decoding="async">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">TVC 广告</span>
-            <span class="style-card-desc">品牌质感与商品英雄镜头</span>
           </button>
         </div>
 
@@ -397,7 +386,7 @@ tailwind.config = {
                   <h4 class="text-lg font-bold mt-1">10 秒竖屏广告成片</h4>
                   <p class="text-sm text-white/55 leading-6 mt-2">视频以普通素材卡交付，不再套用手机外框。你可以直接预览、下载，再结合下方脚本与投放信息继续使用。</p>
                   <div class="flex flex-wrap gap-2 mt-4"><span class="px-2.5 py-1 bg-white/60 rounded-full text-[11px] text-white/50">10 秒</span><span class="px-2.5 py-1 bg-white/60 rounded-full text-[11px] text-white/50">9:16</span><span class="px-2.5 py-1 bg-white/60 rounded-full text-[11px] text-white/50">720P</span></div>
-                  <a id="download-video" href="#" class="hidden inline-flex mt-5 px-4 py-2.5 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-[#D94B1B] transition" download><i class="fa fa-download mr-2"></i>下载 10 秒成片</a>
+                  <a id="download-video" href="#" class="hidden inline-flex mt-5 px-4 py-2.5 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-[#E5274D] transition" download><i class="fa fa-download mr-2"></i>下载 10 秒成片</a>
                 </div>
               </div>
             </div>
@@ -1582,7 +1571,7 @@ async function loadPerformance() {
       data: {
         labels: days.map(d => d.date),
         datasets: [
-          { label: 'CTR', data: days.map(d => d.ctr*100), borderColor: '#F15A24', tension: 0.3, yAxisID: 'y' },
+          { label: 'CTR', data: days.map(d => d.ctr*100), borderColor: '#FE2C55', tension: 0.3, yAxisID: 'y' },
           { label: 'ROI', data: days.map(d => d.roi), borderColor: '#201A17', tension: 0.3, yAxisID: 'y1' },
         ],
       },
