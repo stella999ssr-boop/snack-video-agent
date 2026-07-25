@@ -12,58 +12,87 @@ tailwind.config = {
   theme: {
     extend: {
       colors: {
-        primary: '#557760',
-        accent: '#557760',
-        snack: '#557760',
-        ink: '#171A17',
-        cream: '#FFFFFF',
+        primary: '#F15A24',
+        accent: '#FF8A3D',
+        snack: '#F15A24',
+        ink: '#201A17',
+        cream: '#FFF8F2',
       }
     }
   }
 }
 </script>
 <style>
-  .star { color: #557760; }
-  body { color: #171A17; background: #F6F7F4; }
+  * { scrollbar-color: #D9D5D0 transparent; scrollbar-width: thin; }
+  .star { color: #F15A24; }
+  body { color: #201A17; background: #F4F5F7; }
   .stage-dot { position: relative; transition: all .25s ease; }
-  .stage-dot::after { content: ''; position: absolute; inset: 6px; border-radius: 999px; background: #E7E9E4; }
-  .stage-dot.active { background: rgba(85,119,96,.14); box-shadow: 0 0 0 5px rgba(85,119,96,.08); }
-  .stage-dot.active::after { background: #557760; }
-  .stage-dot.done { background: rgba(85,119,96,.12); }
-  .stage-dot.done::after { background: #557760; }
-  .stage-item.active .stage-label { color: #171A17; font-weight: 700; }
-  .stage-item.done .stage-label { color: #557760; }
+  .stage-dot::after { content: ''; position: absolute; inset: 6px; border-radius: 999px; background: #ECE8E4; }
+  .stage-dot.active { background: rgba(241,90,36,.14); box-shadow: 0 0 0 5px rgba(241,90,36,.08); }
+  .stage-dot.active::after { background: #F15A24; }
+  .stage-dot.done { background: rgba(241,90,36,.12); }
+  .stage-dot.done::after { background: #F15A24; }
+  .stage-item.active .stage-label { color: #201A17; font-weight: 700; }
+  .stage-item.done .stage-label { color: #F15A24; }
   .page { display: none; }
   .page.active { display: block; }
   .modal-overlay { background: rgba(0,0,0,0.5); }
   .tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 9999px; font-size: 13px; }
-  .audience-tag { background: rgba(85,119,96,.12); color: #171A17; border: 1px solid rgba(85,119,96,.24); font-weight: 600; }
+  .audience-tag { background: rgba(241,90,36,.1); color: #201A17; border: 1px solid rgba(241,90,36,.22); font-weight: 600; }
   #stage-list { transition: box-shadow .25s ease; }
-  #stage-list.progress-focus { border-radius: 16px; box-shadow: 0 0 0 3px rgba(85,119,96,.22); }
+  #stage-list.progress-focus { border-radius: 16px; box-shadow: 0 0 0 3px rgba(241,90,36,.22); }
   .fade-in { animation: fadeIn 0.3s ease; }
-  .glass-panel { background: rgba(255,255,255,.9); border: 1px solid rgba(23,26,23,.08); box-shadow: 0 18px 60px rgba(23,26,23,.07); backdrop-filter: blur(18px); }
+  .glass-panel { background: #FFFFFF; border: 1px solid #E7E3DF; box-shadow: 0 18px 55px rgba(60,38,25,.07); }
   #generate-form-card { overflow: visible; position: relative; z-index: 10; }
   #generate-form-card select { position: relative; z-index: 30; min-width: 0; text-overflow: ellipsis; }
-  .field { border: 1px solid #E7E9E4; background: rgba(255,255,255,.88); transition: border-color .2s, box-shadow .2s; }
-  .field:focus, .field:focus-within { border-color: #557760; box-shadow: 0 0 0 4px rgba(85,119,96,.1); outline: none; }
-  .creative-layout { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 22px; align-items: start; }
-  #creative-workspace { position: relative; min-height: 760px; background: #ECEEE9; color: #171A17; transition: background-color .25s ease, box-shadow .25s ease; }
-  #creative-workspace.workspace-idle { background: #ECEEE9; box-shadow: inset 0 0 0 1px rgba(23,26,23,.035); }
-  #creative-workspace .workspace-content { min-height: 760px; }
-  #creative-workspace .workspace-header { border-color: rgba(23,26,23,.08); background: rgba(255,255,255,.5); backdrop-filter: blur(16px); }
+  .field { border: 1px solid #E7E3DF; background: #FAFAFB; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+  .field:hover { background: #FFFFFF; }
+  .field:focus, .field:focus-within { border-color: #F15A24; box-shadow: 0 0 0 4px rgba(241,90,36,.09); background: #FFFFFF; outline: none; }
+  .creative-layout { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); gap: 18px; align-items: start; }
+  #creative-workspace { position: relative; min-height: 790px; background: #FFFFFF; color: #201A17; border: 1px solid #E7E3DF; box-shadow: 0 18px 55px rgba(60,38,25,.05); transition: background-color .25s ease, box-shadow .25s ease; }
+  #creative-workspace.workspace-idle { background: #FFFFFF; }
+  #creative-workspace .workspace-content { min-height: 790px; }
+  #creative-workspace .workspace-header { border-color: rgba(32,26,23,.08); background: rgba(255,255,255,.86); backdrop-filter: blur(16px); }
   #creative-workspace .workspace-body { max-width: 900px; margin: 0 auto; }
-  #creative-workspace [class*="text-white/"] { color: rgba(23,26,23,.55) !important; }
+  #creative-workspace [class*="text-white/"] { color: rgba(32,26,23,.55) !important; }
   #creative-workspace [class*="bg-white/"] { background-color: rgba(255,255,255,.58) !important; }
-  #creative-workspace [class*="border-white/"] { border-color: rgba(23,26,23,.08) !important; }
-  #creative-workspace .stage-item.active { background: rgba(255,255,255,.9) !important; box-shadow: 0 8px 24px rgba(23,26,23,.07); }
-  .delivery-video { width: min(100%, 300px); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 20px; background: #171A17; box-shadow: 0 22px 50px rgba(23,26,23,.18); }
+  #creative-workspace [class*="border-white/"] { border-color: rgba(32,26,23,.08) !important; }
+  #creative-workspace .stage-item.active { background: rgba(255,255,255,.95) !important; box-shadow: 0 8px 24px rgba(60,38,25,.07); }
+  .delivery-video { width: min(100%, 300px); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 20px; background: #201A17; box-shadow: 0 22px 50px rgba(32,26,23,.18); }
+  .commerce-kicker { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px; color: #C84318; background: #FFF0E7; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+  .commerce-kicker::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: #F15A24; box-shadow: 0 0 0 4px rgba(241,90,36,.1); }
+  .brief-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .brief-chip { padding: 10px 11px; border: 1px solid #ECE8E4; border-radius: 12px; background: #FAFAFB; }
+  .brief-chip span { display: block; color: #A39A93; font-size: 10px; margin-bottom: 3px; }
+  .brief-chip strong { display: block; color: #403934; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .style-gallery { min-height: 790px; padding: 26px 28px 30px; background: linear-gradient(180deg, #FFFDFB 0%, #FFFFFF 42%); }
+  .style-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 14px; }
+  .style-card { position: relative; min-width: 0; border: 1px solid transparent; border-radius: 19px; padding: 6px 6px 13px; background: transparent; text-align: left; cursor: pointer; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background-color .22s ease; }
+  .style-card:hover { transform: translateY(-3px); background: #FFFFFF; border-color: #EFE5DE; box-shadow: 0 14px 30px rgba(76,42,24,.1); }
+  .style-card.active { background: #FFFFFF; border-color: rgba(241,90,36,.55); box-shadow: 0 0 0 3px rgba(241,90,36,.1), 0 16px 34px rgba(76,42,24,.11); }
+  .style-card-media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px; background: #F2E9E2; }
+  .style-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+  .style-card:hover .style-card-media img { transform: scale(1.035); }
+  .style-play { position: absolute; left: 10px; bottom: 10px; width: 29px; height: 29px; display: grid; place-items: center; border-radius: 999px; color: #201A17; background: rgba(255,255,255,.9); box-shadow: 0 5px 14px rgba(32,26,23,.18); font-size: 10px; backdrop-filter: blur(10px); }
+  .style-check { position: absolute; top: 10px; right: 10px; width: 27px; height: 27px; display: none; place-items: center; border-radius: 999px; color: white; background: #F15A24; box-shadow: 0 7px 16px rgba(241,90,36,.35); font-size: 11px; }
+  .style-card.active .style-check { display: grid; }
+  .style-card-title { display: block; margin: 11px 4px 0; color: #201A17; font-size: 14px; font-weight: 800; text-align: center; }
+  .style-card-desc { display: block; margin: 4px 2px 0; color: #9B918A; font-size: 11px; line-height: 1.5; text-align: center; }
+  .selected-style-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding: 14px 16px; border: 1px solid #F1E4DC; border-radius: 16px; background: #FFF8F3; }
+  .selected-style-bar strong { color: #C84318; }
   details > summary { list-style: none; }
   details > summary::-webkit-details-marker { display: none; }
-  :fullscreen body, :fullscreen #page-generate { background: #F6F7F4; }
+  :fullscreen body, :fullscreen #page-generate { background: #F4F5F7; }
   :fullscreen #page-generate { overflow-y: auto; height: 100vh; max-width: none; padding-left: 32px; padding-right: 32px; }
-  @media (max-width: 1279px) {
+  @media (max-width: 1180px) {
     .creative-layout { grid-template-columns: 1fr; }
-    #creative-workspace, #creative-workspace .workspace-content { min-height: 640px; }
+    #creative-workspace, #creative-workspace .workspace-content, .style-gallery { min-height: 640px; }
+    .style-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .style-gallery { padding: 22px 16px 24px; }
+    .brief-strip { grid-template-columns: 1fr; }
   }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 </style>
@@ -71,20 +100,20 @@ tailwind.config = {
 <body class="min-h-screen">
 
 <!-- ═══ 导航栏 ═══ -->
-<nav class="bg-ink text-white sticky top-0 z-50 border-b border-white/10 backdrop-blur-xl">
+<nav class="bg-white/95 text-ink sticky top-0 z-50 border-b border-black/[.07] backdrop-blur-xl">
   <div class="max-w-[1440px] mx-auto px-5 lg:px-8 flex items-center justify-between h-16">
     <div class="flex items-center gap-3">
-      <span class="w-9 h-9 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20"><i class="fa fa-play"></i></span>
-      <div><span class="font-bold tracking-tight">Snack Studio</span><span class="hidden sm:inline text-white/35 text-xs ml-2">AI AD CREATOR</span><span class="ml-2 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-white/45">1.1</span></div>
+      <span class="w-9 h-9 bg-gradient-to-br from-[#FF8A3D] to-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20"><i class="fa fa-play"></i></span>
+      <div><span class="font-black tracking-tight">Snack Studio</span><span class="hidden sm:inline text-gray-400 text-xs ml-2">AI AD CREATOR</span><span class="ml-2 rounded-full border border-primary/15 bg-primary/[.07] px-2 py-0.5 text-[10px] font-bold text-primary">1.2</span></div>
     </div>
     <div class="flex gap-1">
-      <a href="#generate" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-white/65 hover:bg-white/10 hover:text-white transition" data-page="generate">
+      <a href="#generate" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-gray-500 hover:bg-primary/[.07] hover:text-primary transition" data-page="generate">
         <i class="fa fa-magic mr-1"></i>创作台
       </a>
-      <a href="#archive" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-white/65 hover:bg-white/10 hover:text-white transition" data-page="archive">
+      <a href="#archive" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-gray-500 hover:bg-primary/[.07] hover:text-primary transition" data-page="archive">
         <i class="fa fa-folder-open mr-1"></i>素材库
       </a>
-      <a href="#feedback" class="nav-link px-4 py-2 rounded-xl text-sm font-medium text-white/65 hover:bg-white/10 hover:text-white transition" data-page="feedback">
+      <a href="#feedback" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-gray-500 hover:bg-primary/[.07] hover:text-primary transition" data-page="feedback">
         <i class="fa fa-bar-chart mr-1"></i>效果反馈
       </a>
     </div>
@@ -95,15 +124,15 @@ tailwind.config = {
 <div id="toast" class="fixed top-4 right-4 z-[9999] hidden"></div>
 
 <!-- ═══ 页面 1：素材生成 ═══ -->
-<div id="page-generate" class="page active max-w-[1440px] mx-auto px-5 lg:px-8 py-7 lg:py-10">
-  <div class="mb-7 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+<div id="page-generate" class="page active max-w-[1440px] mx-auto px-5 lg:px-8 py-6 lg:py-8">
+  <div class="mb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
     <div>
-      <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[.18em] text-primary uppercase mb-2"><span class="w-5 h-px bg-primary"></span>AI Creative Workspace</div>
-      <h1 class="text-3xl lg:text-4xl font-black tracking-tight">把一款零食，变成一条能投放的广告</h1>
-      <p class="text-sm text-gray-500 mt-2">输入商品信息，Agent 自动完成策略、分镜、视频与合规检查。</p>
+      <div class="commerce-kicker mb-2">DOUYIN COMMERCE CREATIVE</div>
+      <h1 class="text-2xl lg:text-3xl font-black tracking-tight">零食爆款视频创作台</h1>
+      <p class="text-sm text-gray-500 mt-1.5">上传商品，选择卖法，生成可投放的 10 秒竖屏广告素材。</p>
     </div>
     <div class="flex flex-wrap items-center gap-2">
-      <div class="flex items-center gap-2 text-xs text-gray-500 mr-2"><span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>Live 模式 · Wan2.2 视频已开启</div>
+      <div class="flex items-center gap-2 text-xs text-gray-500 mr-2"><span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>商品图生视频已开启</div>
       <button type="button" onclick="openPageWindow()" class="px-3 py-2 rounded-xl bg-white border border-black/10 text-xs font-semibold hover:border-primary hover:text-primary transition"><i class="fa fa-external-link mr-1"></i>新窗口打开</button>
       <button type="button" onclick="toggleFullscreen()" class="px-3 py-2 rounded-xl bg-ink text-white text-xs font-semibold hover:bg-primary transition"><i class="fa fa-arrows-alt mr-1"></i><span id="fullscreen-label">全屏预览</span></button>
     </div>
@@ -112,13 +141,22 @@ tailwind.config = {
   <div class="creative-layout">
     <div class="glass-panel rounded-[24px] p-5 lg:p-6" id="generate-form-card">
       <div class="flex items-center justify-between mb-5">
-        <div><p class="text-xs text-gray-400 mb-1">STEP 01</p><h2 class="text-xl font-bold">告诉我你要卖什么</h2></div>
-        <span class="px-3 py-1 rounded-full bg-[#E7E9E4] text-primary text-xs font-bold">约 2 分钟</span>
+        <div><p class="text-xs font-bold tracking-[.12em] text-primary mb-1">商品配置</p><h2 class="text-xl font-black">上传产品信息</h2></div>
+        <span class="px-3 py-1 rounded-full bg-primary/[.08] text-primary text-xs font-bold">STEP 1 / 2</span>
       </div>
       <form id="generate-form" class="space-y-4" novalidate>
         <div>
+          <label class="block text-sm font-semibold mb-1.5">商品主图 <span class="text-primary">*</span> <span class="text-xs text-gray-400 font-normal">将作为视频首帧</span></label>
+          <label class="field flex items-center gap-3 rounded-xl p-3 cursor-pointer hover:border-primary" id="main-image-zone">
+            <input type="file" accept="image/*" class="hidden" id="main-image-input" onchange="handleFilePick(this, 'main-image-preview', 'main-image-url')">
+            <span class="w-16 h-16 rounded-xl bg-[#FFF0E7] flex items-center justify-center overflow-hidden shrink-0"><img id="main-image-preview" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="已上传的商品主图预览" class="hidden w-full h-full object-cover"><i class="fa fa-cloud-upload text-xl text-primary" id="main-image-icon"></i></span>
+            <span><span class="block text-sm font-bold" id="main-image-text">上传商品图</span><span class="block text-xs text-gray-400 mt-1">PNG / JPG，建议包装清晰、背景干净</span></span>
+          </label>
+          <input type="hidden" id="main-image-url" name="product_main_image">
+        </div>
+        <div>
           <label class="block text-sm font-semibold mb-1.5">商品名称 <span class="text-primary">*</span></label>
-          <input type="text" name="product_name" required class="field w-full rounded-xl px-4 py-3 text-sm" placeholder="例如：食验室厚厚奶酪玉米片">
+          <input type="text" name="product_name" required class="field w-full rounded-xl px-4 py-3 text-sm" placeholder="例如：厚厚奶酪玉米片">
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 relative z-30">
           <div><label class="block text-sm font-semibold mb-1.5">一级类目 <span class="text-primary">*</span></label><select name="category_l1" required onchange="onCategoryL1Change()" class="field w-full rounded-xl px-3 py-3 text-sm"><option value="">请选择</option></select></div>
@@ -133,14 +171,18 @@ tailwind.config = {
           <div class="tag-input field rounded-xl px-3 py-2 flex flex-wrap gap-1 min-h-[46px] cursor-text" data-field="selling_points"><input type="text" class="tag-inner-input border-0 bg-transparent outline-none text-sm flex-1 min-w-[120px] py-1" placeholder="输入后回车，如：非油炸"></div>
         </div>
         <div>
-          <label class="block text-sm font-semibold mb-1.5">商品主图 <span class="text-primary">*</span> <span class="text-xs text-gray-400 font-normal">用于真实图生视频</span></label>
-          <label class="field flex items-center gap-3 rounded-xl p-3 cursor-pointer hover:border-primary" id="main-image-zone">
-            <input type="file" accept="image/*" class="hidden" id="main-image-input" onchange="handleFilePick(this, 'main-image-preview', 'main-image-url')">
-            <div class="w-14 h-14 rounded-xl bg-[#E7E9E4] flex items-center justify-center overflow-hidden shrink-0"><img id="main-image-preview" class="hidden w-full h-full object-cover"><i class="fa fa-cloud-upload text-xl text-primary" id="main-image-icon"></i></div>
-            <div><p class="text-sm font-medium" id="main-image-text">点击上传商品图片</p><p class="text-xs text-gray-400 mt-1">PNG / JPG，建议正方形产品图</p></div>
-          </label>
-          <input type="hidden" id="main-image-url" name="product_main_image">
+          <label class="block text-sm font-semibold mb-1.5">投放规格</label>
+          <div class="brief-strip">
+            <div class="brief-chip"><span>市场</span><strong>中国大陆</strong></div>
+            <div class="brief-chip"><span>平台</span><strong>抖音 · 9:16</strong></div>
+            <div class="brief-chip"><span>时长</span><strong>10 秒</strong></div>
+          </div>
         </div>
+        <div class="rounded-xl border border-primary/15 bg-primary/[.055] px-3.5 py-3 flex items-center justify-between gap-3">
+          <div><p class="text-[10px] uppercase tracking-wider text-gray-400 mb-0.5">已选广告风格</p><p id="selected-style-label" class="text-sm font-bold text-primary">UGC 种草</p></div>
+          <span class="text-[11px] text-gray-400 text-right">在右侧切换<br>不同卖法</span>
+        </div>
+        <input type="hidden" id="preferred-style-input" name="preferred_style" value="UGC 种草">
 
         <details class="border-t border-black/5 pt-3">
           <summary class="flex items-center justify-between cursor-pointer text-sm font-semibold py-2"><span><i class="fa fa-sliders text-primary mr-2"></i>高级设置</span><span class="text-xs text-gray-400 font-normal">口味、场景与更多素材 <i class="fa fa-angle-down ml-1"></i></span></summary>
@@ -155,13 +197,13 @@ tailwind.config = {
             <div><label class="block text-sm font-medium mb-1.5">更多商品图片</label><div class="flex flex-wrap gap-2" id="extra-images-container"><label class="flex flex-col items-center justify-center border border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-primary transition w-16 h-16" id="add-image-btn"><input type="file" accept="image/*" class="hidden" id="extra-image-input" onchange="handleExtraImage(this)"><i class="fa fa-plus text-gray-400"></i><span class="text-[10px] text-gray-400">添加</span></label></div></div>
           </div>
         </details>
-        <button type="submit" id="submit-btn" class="w-full py-3.5 bg-primary text-white rounded-xl font-bold hover:bg-[#557760] transition flex items-center justify-center gap-2 shadow-lg shadow-primary/20"><i class="fa fa-play-circle"></i>生成竖屏广告素材</button>
+        <button type="submit" id="submit-btn" class="w-full py-3.5 bg-ink text-white rounded-xl font-black hover:bg-primary transition flex items-center justify-center gap-2 shadow-lg shadow-black/10"><i class="fa fa-play-circle"></i>生成 10 秒爆款视频</button>
         <button type="button" id="recover-video-btn" onclick="recoverLatestVideo()" class="hidden w-full py-3 rounded-xl border border-primary/25 bg-primary/10 text-primary text-sm font-semibold hover:bg-primary/15 transition items-center justify-center gap-2">
           <i class="fa fa-refresh"></i>复用上次 Wan 片段重新合成
         </button>
-        <details id="manual-recovery-panel" class="rounded-xl border border-primary/20 bg-primary/[.06]">
-          <summary class="flex items-center justify-between cursor-pointer px-3.5 py-3 text-sm font-semibold text-primary">
-            <span><i class="fa fa-history mr-2"></i>有旧 task_id？手动恢复视频</span>
+        <details id="manual-recovery-panel" class="rounded-xl border border-black/[.07] bg-gray-50">
+          <summary class="flex items-center justify-between cursor-pointer px-3.5 py-3 text-sm font-semibold text-gray-600">
+            <span><i class="fa fa-history mr-2"></i>历史任务恢复</span>
             <span class="text-[11px] font-normal text-gray-400">不重新生成 <i class="fa fa-angle-down ml-1"></i></span>
           </summary>
           <div class="space-y-3 border-t border-primary/10 px-3.5 py-3">
@@ -173,17 +215,112 @@ tailwind.config = {
               <label class="block text-xs font-semibold mb-1.5">第 2 段 task_id</label>
               <input type="text" id="manual-task-id-2" class="field w-full rounded-xl px-3 py-2.5 text-xs font-mono" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" spellcheck="false">
             </div>
-            <button type="button" id="manual-recover-btn" onclick="recoverManualVideo()" class="w-full py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-[#557760] transition flex items-center justify-center gap-2">
+            <button type="button" id="manual-recover-btn" onclick="recoverManualVideo()" class="w-full py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-[#D94B1B] transition flex items-center justify-center gap-2">
               <i class="fa fa-link"></i>只读取并合成旧片段
             </button>
             <p class="text-[11px] leading-5 text-gray-400">只查询这两个已有任务并下载成片，不调用 Qwen，也不会新建 Wan2.2 任务。</p>
           </div>
         </details>
-        <p class="text-[11px] text-gray-400 text-center">将调用 AI 生成视频，预计需要数分钟</p>
+        <p class="text-[11px] text-gray-400 text-center"><i class="fa fa-bolt text-primary mr-1"></i>将调用 Wan2.2 生成视频，预计需要数分钟</p>
       </form>
     </div>
 
     <div id="creative-workspace" class="workspace-idle rounded-[24px] overflow-hidden">
+      <div id="workspace-idle-content" class="style-gallery">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+          <div>
+            <p class="text-[11px] font-black tracking-[.14em] text-primary mb-1.5">STEP 2 / 2 · CREATIVE STYLE</p>
+            <h2 class="text-xl lg:text-2xl font-black">选择这条广告怎么卖</h2>
+            <p class="text-sm text-gray-400 mt-1.5">不同风格对应不同开场钩子、画面节奏和转化方式。</p>
+          </div>
+          <div class="inline-flex items-center gap-2 rounded-full bg-[#FFF0E7] px-3 py-1.5 text-[11px] font-bold text-[#C84318]">
+            <i class="fa fa-fire"></i>8 种电商广告模板
+          </div>
+        </div>
+
+        <div class="style-grid" id="style-grid">
+          <button type="button" class="style-card active" data-style="UGC 种草" onclick="selectCreativeStyle('UGC 种草', this)">
+            <span class="style-card-media">
+              <img src="/static/assets/ad-style-0.webp" alt="UGC 种草风格示例">
+              <span class="style-play"><i class="fa fa-play"></i></span>
+              <span class="style-check"><i class="fa fa-check"></i></span>
+            </span>
+            <span class="style-card-title">UGC 种草</span>
+            <span class="style-card-desc">用户视角真实分享体验</span>
+          </button>
+          <button type="button" class="style-card" data-style="带货短剧" onclick="selectCreativeStyle('带货短剧', this)">
+            <span class="style-card-media">
+              <img src="/static/assets/ad-style-1.webp" alt="带货短剧风格示例">
+              <span class="style-play"><i class="fa fa-play"></i></span>
+              <span class="style-check"><i class="fa fa-check"></i></span>
+            </span>
+            <span class="style-card-title">带货短剧</span>
+            <span class="style-card-desc">情节冲突自然植入商品</span>
+          </button>
+          <button type="button" class="style-card" data-style="产品口播" onclick="selectCreativeStyle('产品口播', this)">
+            <span class="style-card-media">
+              <img src="/static/assets/ad-style-2.webp" alt="产品口播风格示例">
+              <span class="style-play"><i class="fa fa-play"></i></span>
+              <span class="style-check"><i class="fa fa-check"></i></span>
+            </span>
+            <span class="style-card-title">产品口播</span>
+            <span class="style-card-desc">面对镜头集中讲解卖点</span>
+          </button>
+          <button type="button" class="style-card" data-style="产品演示" onclick="selectCreativeStyle('产品演示', this)">
+            <span class="style-card-media">
+              <img src="/static/assets/ad-style-3.webp" alt="产品演示风格示例">
+              <span class="style-play"><i class="fa fa-play"></i></span>
+              <span class="style-check"><i class="fa fa-check"></i></span>
+            </span>
+            <span class="style-card-title">产品演示</span>
+            <span class="style-card-desc">多角度展示质地与吃法</span>
+          </button>
+          <button type="button" class="style-card" data-style="开箱种草" onclick="selectCreativeStyle('开箱种草', this)">
+            <span class="style-card-media">
+              <img src="/static/assets/ad-style-4.webp" alt="开箱种草风格示例" loading="lazy">
+              <span class="style-play"><i class="fa fa-play"></i></span>
+              <span class="style-check"><i class="fa fa-check"></i></span>
+            </span>
+            <span class="style-card-title">开箱种草</span>
+            <span class="style-card-desc">第一视角制造拆箱惊喜</span>
+          </button>
+          <button type="button" class="style-card" data-style="痛点解决" onclick="selectCreativeStyle('痛点解决', this)">
+            <span class="style-card-media">
+              <img src="/static/assets/ad-style-5.webp" alt="痛点解决风格示例" loading="lazy">
+              <span class="style-play"><i class="fa fa-play"></i></span>
+              <span class="style-check"><i class="fa fa-check"></i></span>
+            </span>
+            <span class="style-card-title">痛点解决</span>
+            <span class="style-card-desc">消费痛点切入商品解法</span>
+          </button>
+          <button type="button" class="style-card" data-style="反应展示" onclick="selectCreativeStyle('反应展示', this)">
+            <span class="style-card-media">
+              <img src="/static/assets/ad-style-6.webp" alt="反应展示风格示例" loading="lazy">
+              <span class="style-play"><i class="fa fa-play"></i></span>
+              <span class="style-check"><i class="fa fa-check"></i></span>
+            </span>
+            <span class="style-card-title">反应展示</span>
+            <span class="style-card-desc">用真实试吃反应强化记忆</span>
+          </button>
+          <button type="button" class="style-card" data-style="TVC 广告" onclick="selectCreativeStyle('TVC 广告', this)">
+            <span class="style-card-media">
+              <img src="/static/assets/ad-style-7.webp" alt="TVC 广告风格示例" loading="lazy">
+              <span class="style-play"><i class="fa fa-play"></i></span>
+              <span class="style-check"><i class="fa fa-check"></i></span>
+            </span>
+            <span class="style-card-title">TVC 广告</span>
+            <span class="style-card-desc">品牌质感与商品英雄镜头</span>
+          </button>
+        </div>
+
+        <div class="selected-style-bar">
+          <div>
+            <p class="text-[11px] text-gray-400">当前创意方向</p>
+            <p class="text-sm mt-0.5">已选择 <strong id="workspace-selected-style">UGC 种草</strong></p>
+          </div>
+          <p class="text-xs text-gray-400 text-right">在左侧完善商品信息<br>即可开始生成</p>
+        </div>
+      </div>
       <div id="workspace-content" class="workspace-content hidden">
         <div class="workspace-header px-5 lg:px-7 py-5 border-b flex items-center justify-between">
           <div><p class="text-xs text-primary font-bold tracking-wider mb-1">TASK WORKSPACE</p><h2 class="font-bold">广告素材任务</h2></div>
@@ -260,7 +397,7 @@ tailwind.config = {
                   <h4 class="text-lg font-bold mt-1">10 秒竖屏广告成片</h4>
                   <p class="text-sm text-white/55 leading-6 mt-2">视频以普通素材卡交付，不再套用手机外框。你可以直接预览、下载，再结合下方脚本与投放信息继续使用。</p>
                   <div class="flex flex-wrap gap-2 mt-4"><span class="px-2.5 py-1 bg-white/60 rounded-full text-[11px] text-white/50">10 秒</span><span class="px-2.5 py-1 bg-white/60 rounded-full text-[11px] text-white/50">9:16</span><span class="px-2.5 py-1 bg-white/60 rounded-full text-[11px] text-white/50">720P</span></div>
-                  <a id="download-video" class="hidden inline-flex mt-5 px-4 py-2.5 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-[#557760] transition" download><i class="fa fa-download mr-2"></i>下载 10 秒成片</a>
+                  <a id="download-video" href="#" class="hidden inline-flex mt-5 px-4 py-2.5 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-[#D94B1B] transition" download><i class="fa fa-download mr-2"></i>下载 10 秒成片</a>
                 </div>
               </div>
             </div>
@@ -302,10 +439,10 @@ tailwind.config = {
         <option value="数字清单">数字清单</option>
       </select>
     </div>
-    <button onclick="searchArchive()" class="px-4 py-2 bg-primary text-white rounded-lg text-sm hover:bg-primary transition">
+    <button type="button" onclick="searchArchive()" class="px-4 py-2 bg-primary text-white rounded-lg text-sm hover:bg-primary transition">
       <i class="fa fa-search mr-1"></i>搜索
     </button>
-    <button onclick="loadArchive()" class="px-4 py-2 border rounded-lg text-sm hover:bg-gray-50 transition">
+    <button type="button" onclick="loadArchive()" aria-label="刷新素材库" title="刷新素材库" class="px-4 py-2 border rounded-lg text-sm hover:bg-gray-50 transition">
       <i class="fa fa-refresh"></i>
     </button>
   </div>
@@ -327,7 +464,7 @@ tailwind.config = {
   <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div class="modal-overlay absolute inset-0" onclick="closeDetail()"></div>
     <div class="relative bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl fade-in">
-      <button class="absolute top-4 right-4 text-gray-400 hover:text-gray-600" onclick="closeDetail()"><i class="fa fa-times text-xl"></i></button>
+      <button type="button" aria-label="关闭素材详情" title="关闭" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600" onclick="closeDetail()"><i class="fa fa-times text-xl"></i></button>
       <div id="detail-content"></div>
     </div>
   </div>
@@ -355,7 +492,7 @@ tailwind.config = {
         <input id="link-advertiser" type="text" class="w-full border rounded-lg px-3 py-2 text-sm outline-none" placeholder="广告主 ID">
       </div>
       <div class="flex items-end">
-        <button onclick="createLink()" class="w-full px-4 py-2 bg-primary text-white rounded-lg text-sm hover:bg-primary transition">
+        <button type="button" onclick="createLink()" class="w-full px-4 py-2 bg-primary text-white rounded-lg text-sm hover:bg-primary transition">
           <i class="fa fa-plus mr-1"></i>创建关联
         </button>
       </div>
@@ -402,14 +539,14 @@ tailwind.config = {
 
   <!-- D 区：策略排行 -->
   <div class="bg-white rounded-xl p-6 shadow-sm">
-    <h3 class="font-bold mb-4 flex items-center gap-2"><i class="fa fa-trophy text-accent"></i>策略效果排行 & 洞察</h3>
+    <h3 class="font-bold mb-4 flex items-center gap-2"><i class="fa fa-trophy text-accent"></i>策略效果排行 &amp; 洞察</h3>
     <div class="mb-4">
       <label class="block text-xs text-gray-500 mb-1">筛选品类</label>
       <div class="flex gap-2">
         <select id="strategy-category" class="border rounded-lg px-3 py-2 text-sm outline-none flex-1" onchange="loadStrategy()">
           <option value="">选择品类...</option>
         </select>
-        <button onclick="loadStrategy()" class="px-4 py-2 border rounded-lg text-sm hover:bg-gray-50 transition">
+        <button type="button" onclick="loadStrategy()" aria-label="刷新策略数据" title="刷新策略数据" class="px-4 py-2 border rounded-lg text-sm hover:bg-gray-50 transition">
           <i class="fa fa-refresh"></i>
         </button>
       </div>
@@ -434,8 +571,10 @@ function navigate(hash) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + page).classList.add('active');
   document.querySelectorAll('.nav-link').forEach(l => {
-    l.classList.toggle('bg-white/10', l.dataset.page === page);
-    l.classList.toggle('text-white', l.dataset.page === page);
+    const isActive = l.dataset.page === page;
+    l.classList.toggle('bg-primary/[.08]', isActive);
+    l.classList.toggle('text-primary', isActive);
+    l.classList.toggle('text-gray-500', !isActive);
   });
   if (page === 'archive') loadArchive();
   if (page === 'feedback') initFeedback();
@@ -582,12 +721,25 @@ function removeExtraImage(btn, url) {
   if (idx >= 0) extraImages.splice(idx, 1);
 }
 
+function selectCreativeStyle(style, card) {
+  const selectedCard = card || document.querySelector(`.style-card[data-style="${style}"]`);
+  document.querySelectorAll('.style-card').forEach(item => {
+    item.classList.toggle('active', item === selectedCard);
+    item.setAttribute('aria-pressed', item === selectedCard ? 'true' : 'false');
+  });
+  document.getElementById('preferred-style-input').value = style;
+  document.getElementById('selected-style-label').textContent = style;
+  document.getElementById('workspace-selected-style').textContent = style;
+}
+
 function openWorkspace(panel = 'progress') {
   const workspace = document.getElementById('creative-workspace');
+  const idleContent = document.getElementById('workspace-idle-content');
   const content = document.getElementById('workspace-content');
   const progress = document.getElementById('progress-panel');
   const result = document.getElementById('result-area');
   workspace.classList.remove('workspace-idle');
+  idleContent.classList.add('hidden');
   content.classList.remove('hidden');
   if (panel === 'result') {
     progress.classList.add('hidden');
@@ -601,6 +753,7 @@ function openWorkspace(panel = 'progress') {
 function setWorkspaceIdle() {
   document.getElementById('creative-workspace').classList.add('workspace-idle');
   document.getElementById('workspace-content').classList.add('hidden');
+  document.getElementById('workspace-idle-content').classList.remove('hidden');
 }
 
 // ═══ 进度条 ═══
@@ -872,7 +1025,7 @@ document.getElementById('generate-form').addEventListener('submit', async e => {
   if (!mainImage) {
     toast('请先上传商品主图，真实视频生成必须使用商品图片', 'error');
     btn.disabled = false;
-    btn.innerHTML = '<i class="fa fa-play-circle"></i> 生成竖屏广告素材';
+    btn.innerHTML = '<i class="fa fa-play-circle"></i> 生成 10 秒爆款视频';
     return;
   }
   updateProgress('analyze', '正在提交商品信息，准备创建广告任务…');
@@ -898,6 +1051,7 @@ document.getElementById('generate-form').addEventListener('submit', async e => {
       product_images: extraImages.length > 0 ? extraImages : null,
       product_video: productVideo,
     },
+    preferred_style: fd.get('preferred_style') || 'UGC 种草',
     target_duration: 10,
   };
 
@@ -918,7 +1072,7 @@ document.getElementById('generate-form').addEventListener('submit', async e => {
   } catch(err) {
     toast(err.message, 'error');
     btn.disabled = false;
-    btn.innerHTML = '<i class="fa fa-play-circle"></i> 生成竖屏广告素材';
+    btn.innerHTML = '<i class="fa fa-play-circle"></i> 生成 10 秒爆款视频';
   }
 });
 
@@ -938,7 +1092,7 @@ async function pollStatus(requestId) {
       document.getElementById('recover-video-btn').classList.add('hidden');
       document.getElementById('recover-video-btn').classList.remove('flex');
       document.getElementById('submit-btn').disabled = false;
-      document.getElementById('submit-btn').innerHTML = '<i class="fa fa-play-circle"></i> 生成竖屏广告素材';
+      document.getElementById('submit-btn').innerHTML = '<i class="fa fa-play-circle"></i> 生成 10 秒爆款视频';
       if (data.result) showResult(data);
       if (data.error) toast(data.error, 'error');
       return;
@@ -951,7 +1105,7 @@ async function pollStatus(requestId) {
       }
       toast(data.error || '生成失败', 'error');
       document.getElementById('submit-btn').disabled = false;
-      document.getElementById('submit-btn').innerHTML = '<i class="fa fa-play-circle"></i> 生成竖屏广告素材';
+      document.getElementById('submit-btn').innerHTML = '<i class="fa fa-play-circle"></i> 生成 10 秒爆款视频';
       return;
     }
   } catch (error) {
@@ -1135,6 +1289,7 @@ function resetForm() {
   document.getElementById('quality-pill').classList.add('hidden');
   document.getElementById('compliance-pill').classList.add('hidden');
   document.getElementById('generate-form').reset();
+  selectCreativeStyle('UGC 种草');
   document.getElementById('live-script-panel').classList.add('hidden');
   liveScriptRequestId = '';
   document.querySelectorAll('.stage-dot, .stage-item').forEach(d => { d.classList.remove('active','done'); });
@@ -1427,8 +1582,8 @@ async function loadPerformance() {
       data: {
         labels: days.map(d => d.date),
         datasets: [
-          { label: 'CTR', data: days.map(d => d.ctr*100), borderColor: '#557760', tension: 0.3, yAxisID: 'y' },
-          { label: 'ROI', data: days.map(d => d.roi), borderColor: '#171A17', tension: 0.3, yAxisID: 'y1' },
+          { label: 'CTR', data: days.map(d => d.ctr*100), borderColor: '#F15A24', tension: 0.3, yAxisID: 'y' },
+          { label: 'ROI', data: days.map(d => d.roi), borderColor: '#201A17', tension: 0.3, yAxisID: 'y1' },
         ],
       },
       options: {
