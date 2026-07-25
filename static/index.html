@@ -72,6 +72,7 @@ tailwind.config = {
   .style-card:hover { transform: translateY(-3px); background: #F8F8FA; box-shadow: 0 14px 30px rgba(22,24,35,.08); }
   .style-card.active { background: #FFFFFF; box-shadow: 0 12px 26px rgba(22,24,35,.08); }
   .style-card-media { position: relative; display: block; aspect-ratio: 1206 / 2622; overflow: hidden; border: 1px solid #E5E6EA; border-radius: 27px; background: #F2F3F5; box-shadow: inset 0 0 0 1px rgba(255,255,255,.75), 0 8px 22px rgba(22,24,35,.09); transition: box-shadow .22s ease, border-color .22s ease; }
+  .style-card-media.image-error::after { content: '预览图加载失败'; position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; color: #8B8D97; background: #F2F3F5; font-size: 12px; font-weight: 700; text-align: center; }
   .style-card.active .style-card-media { border-color: #FE2C55; box-shadow: 0 0 0 3px #FE2C55, -4px 4px 0 rgba(37,244,238,.72), 0 12px 28px rgba(22,24,35,.14); }
   .style-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
   .style-card:nth-child(1) .style-card-media img { object-position: 53% center; }
@@ -113,7 +114,7 @@ tailwind.config = {
   <div class="max-w-[1440px] mx-auto px-5 lg:px-8 flex items-center justify-between h-16">
     <div class="flex items-center gap-3">
       <span class="w-9 h-9 bg-ink rounded-xl flex items-center justify-center text-white shadow-lg shadow-black/15"><i class="fa fa-music douyin-note douyin-note-light"></i></span>
-      <div><span class="font-black tracking-tight">Snack Studio</span><span class="hidden sm:inline text-gray-400 text-xs ml-2">AI AD CREATOR</span><span class="ml-2 rounded-full border border-primary/15 bg-primary/[.07] px-2 py-0.5 text-[10px] font-bold text-primary">1.3</span></div>
+      <div><span class="font-black tracking-tight">Snack Studio</span><span class="hidden sm:inline text-gray-400 text-xs ml-2">AI AD CREATOR</span><span class="ml-2 rounded-full border border-primary/15 bg-primary/[.07] px-2 py-0.5 text-[10px] font-bold text-primary">1.3.1</span></div>
     </div>
     <div class="flex gap-1">
       <a href="#generate" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-gray-500 hover:bg-primary/[.07] hover:text-primary transition" data-page="generate">
@@ -246,56 +247,56 @@ tailwind.config = {
         <div class="style-grid" id="style-grid">
           <button type="button" class="style-card active" data-style="UGC 种草" onclick="selectCreativeStyle('UGC 种草', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-0.webp" alt="UGC 种草风格示例" loading="eager" decoding="async">
+              <img src="/assets/ad-style-0.webp" alt="UGC 种草风格示例" loading="eager" decoding="async" onerror="this.parentElement.classList.add('image-error')">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">UGC 种草</span>
           </button>
           <button type="button" class="style-card" data-style="带货短剧" onclick="selectCreativeStyle('带货短剧', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-1.webp" alt="带货短剧风格示例" loading="eager" decoding="async">
+              <img src="/assets/ad-style-1.webp" alt="带货短剧风格示例" loading="eager" decoding="async" onerror="this.parentElement.classList.add('image-error')">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">带货短剧</span>
           </button>
           <button type="button" class="style-card" data-style="产品口播" onclick="selectCreativeStyle('产品口播', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-2.webp" alt="产品口播风格示例" loading="eager" decoding="async">
+              <img src="/assets/ad-style-2.webp" alt="产品口播风格示例" loading="eager" decoding="async" onerror="this.parentElement.classList.add('image-error')">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">产品口播</span>
           </button>
           <button type="button" class="style-card" data-style="产品演示" onclick="selectCreativeStyle('产品演示', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-3.webp" alt="产品演示风格示例" loading="eager" decoding="async">
+              <img src="/assets/ad-style-3.webp" alt="产品演示风格示例" loading="eager" decoding="async" onerror="this.parentElement.classList.add('image-error')">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">产品演示</span>
           </button>
           <button type="button" class="style-card" data-style="开箱种草" onclick="selectCreativeStyle('开箱种草', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-4.webp" alt="开箱种草风格示例" loading="eager" decoding="async">
+              <img src="/assets/ad-style-4.webp" alt="开箱种草风格示例" loading="eager" decoding="async" onerror="this.parentElement.classList.add('image-error')">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">开箱种草</span>
           </button>
           <button type="button" class="style-card" data-style="痛点解决" onclick="selectCreativeStyle('痛点解决', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-5.webp" alt="痛点解决风格示例" loading="eager" decoding="async">
+              <img src="/assets/ad-style-5.webp" alt="痛点解决风格示例" loading="eager" decoding="async" onerror="this.parentElement.classList.add('image-error')">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">痛点解决</span>
           </button>
           <button type="button" class="style-card" data-style="反应展示" onclick="selectCreativeStyle('反应展示', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-6.webp" alt="反应展示风格示例" loading="eager" decoding="async">
+              <img src="/assets/ad-style-6.webp" alt="反应展示风格示例" loading="eager" decoding="async" onerror="this.parentElement.classList.add('image-error')">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">反应展示</span>
           </button>
           <button type="button" class="style-card" data-style="TVC 广告" onclick="selectCreativeStyle('TVC 广告', this)">
             <span class="style-card-media">
-              <img src="/static/assets/ad-style-7.webp" alt="TVC 广告风格示例" loading="eager" decoding="async">
+              <img src="/assets/ad-style-7.webp" alt="TVC 广告风格示例" loading="eager" decoding="async" onerror="this.parentElement.classList.add('image-error')">
               <span class="style-check"><i class="fa fa-check"></i></span>
             </span>
             <span class="style-card-title">TVC 广告</span>
